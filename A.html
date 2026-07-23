@@ -1,0 +1,635 @@
+    <!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VELMORA Perfumes</title>
+<style>
+html{
+scroll-behavior:smooth;
+}
+
+.search-box{
+text-align:center;
+padding:20px;
+}
+
+.search-box input{
+width:80%;
+max-width:500px;
+padding:15px;
+border:none;
+border-radius:15px;
+font-size:18px;
+outline:none;
+}
+
+.order-form{
+background:#202020;
+padding:30px;
+margin:40px;
+border-radius:20px;
+}
+
+.order-form h2{
+color:gold;
+margin-bottom:20px;
+text-align:center;
+}
+
+.order-form input,
+.order-form textarea{
+width:100%;
+padding:15px;
+margin:10px 0;
+border:none;
+border-radius:12px;
+font-size:16px;
+}
+
+.stars{
+font-size:28px;
+color:gold;
+margin-top:15px;
+text-align:center;
+}
+
+.fade{
+animation:fadeIn 1s ease;
+}
+
+@keyframes fadeIn{
+from{opacity:0;transform:translateY(20px)}
+to{opacity:1;transform:translateY(0)}
+}
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#111;
+color:white;
+}
+
+header{
+text-align:center;
+padding:40px 20px;
+background:linear-gradient(135deg,#1c1c1c,#2e2e2e);
+}
+
+header h1{
+font-size:55px;
+color:gold;
+margin-bottom:10px;
+}
+
+header p{
+font-size:20px;
+color:#ddd;
+}
+
+.cards{
+display:grid;
+grid-template-columns:1fr;
+gap:25px;
+padding:40px;
+}
+
+.card{
+background:#1f1f1f;
+border-radius:20px;
+overflow:hidden;
+transition:0.3s;
+cursor:pointer;
+box-shadow:0 5px 15px rgba(0,0,0,0.5);
+}
+
+.card:hover{
+transform:translateY(-10px);
+}
+
+.card img{
+width:100%;
+height:250px;
+object-fit:cover;
+}
+
+.card-content{
+padding:20px;
+}
+
+.card-content h2{
+color:gold;
+margin-bottom:15px;
+font-size:30px;
+}
+
+.products p{
+margin:8px 0;
+font-size:18px;
+color:#ddd;
+}
+
+.prices{
+display:none;
+margin-top:20px;
+background:#333;
+padding:15px;
+border-radius:15px;
+}
+
+.prices p{
+margin:10px 0;
+font-size:18px;
+}
+
+.contact{
+text-align:center;
+padding:35px;
+background:#181818;
+margin-top:20px;
+}
+
+.contact h3{
+font-size:32px;
+color:gold;
+margin-bottom:15px;
+}
+
+.contact p{
+font-size:20px;
+margin:10px 0;
+}
+
+.btn{
+display:inline-block;
+margin-top:15px;
+padding:12px 25px;
+background:gold;
+color:black;
+text-decoration:none;
+font-weight:bold;
+border-radius:12px;
+transition:0.3s;
+}
+
+.btn:hover{
+background:white;
+}
+</style>
+</head>
+<body>
+
+<header>
+<nav style="display:flex;justify-content:space-between;align-items:center;padding:20px 40px;background:#000;position:sticky;top:0;z-index:1000;">
+<h2 style="color:gold;font-size:32px;">VELMORA</h2>
+<div style="display:flex;gap:25px;font-size:20px;">
+<a href="#" style="color:white;text-decoration:none;">Home</a>
+<a href="#men-section" style="color:white;text-decoration:none;">رجالي</a>
+<a href="#women-section" style="color:white;text-decoration:none;">حريمي</a>
+<a href="#oud-section" style="color:white;text-decoration:none;">عود</a>
+<a href="#contact" style="color:white;text-decoration:none;">اتصل بنا</a>
+</div>
+</nav>
+
+<div style="text-align:center;padding:70px 20px;background:linear-gradient(135deg,#1c1c1c,#2e2e2e);">
+<h1 style="font-size:70px;color:gold;">VELMORA Perfumes</h1>
+<p style="font-size:26px;color:#ddd;margin-top:15px;">أكبر متجر عطور في القلوبيه بأفضل جودة وثبات وفوحان</p>
+<a href="#men-section" class="btn" style="margin-top:30px;">تصفح الآن</a>
+</div>
+</header>
+
+<section class="search-box fade">
+<input type="text" id="searchInput" onkeyup="searchPerfumes()" placeholder="ابحث عن أي برفان...">
+</section>
+
+<section class="cards fade" id="men-section">
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1594035910387-fea47794261f?q=80&w=1200&auto=format&fit=crop" alt="برفان رجالي">
+<div class="card-content">
+<h2>برفانات رجالي</h2>
+<div class="products" style="display:none;">
+<p>ديور سوفاج</p>
+<p>بلو دي شانيل</p>
+<p>كريد أفينتوس</p>
+<p>وان مليون</p>
+<p>أزارو موست وانتد</p>
+<p>جود جيرل</p>
+<p>شانيل نمبر 5</p>
+<p>لافي إي بيل</p>
+<p>عود ملكي</p>
+<p>عود كمبودي</p>
+<p>وأكثر من 1000 نوع متوفر</p>
+</div>
+<button class="btn" onclick="togglePrices('men')">Open</button>
+<div class="prices" id="men">
+<h3 style="color:gold;margin-bottom:15px;">الأنواع والأسعار</h3>
+<div class="products">
+<p>ديور سوفاج</p>
+<p>بلو دي شانيل</p>
+<p>كريد أفينتوس</p>
+<p>وان مليون</p>
+<p>أزارو موست وانتد</p>
+<p>ديور هوم إنتنس</p>
+<p>ديور فهرنهايت</p>
+<p>ديور هوم سبورت</p>
+<p>سيلفر ماونتن ووتر</p>
+<p>جرين آيريش تويد</p>
+<p>كريد فيكينج</p>
+<p>كريد إمبريال ميلزيم</p>
+<p>توم فورد توسكان ليذر</p>
+<p>توم فورد نوار إكستريم</p>
+<p>توم فورد أومبري ليذر</p>
+<p>توم فورد بلاك أوركيد</p>
+<p>أكوا دي جيو</p>
+<p>أكوا دي جيو بروفوندو</p>
+<p>أرماني سترونجر ويذ يو</p>
+<p>أرماني كود</p>
+<p>إمبوريو أرماني يو</p>
+<p>إيف سان لوران واي</p>
+<p>إيف سان لوران لا نوي دو لوم</p>
+<p>واي لو بارفام</p>
+<p>فالنتينو أومو</p>
+<p>فالنتينو بورن إن روما</p>
+<p>جان بول جوتييه لو مال</p>
+<p>جان بول جوتييه لو بيو</p>
+<p>جان بول جوتييه سكاندل بور أوم</p>
+<p>لويس فويتون ليمينسيتي</p>
+<p>لويس فويتون متيور</p>
+<p>لويس فويتون أوراج</p>
+<p>فيرساتشي إيروس</p>
+<p>فيرساتشي بور أوم</p>
+<p>فيرساتشي ديلان بلو</p>
+<p>دولتشي آند غابانا ذا ون</p>
+<p>دولتشي آند غابانا لايت بلو</p>
+<p>دولتشي آند غابانا كيه</p>
+<p>هوجو بوس بوتلد</p>
+<p>هوجو بوس ذا سينت</p>
+<p>مون بلان إكسبلورر</p>
+<p>مون بلان ليجند</p>
+<p>مون بلان إنديفيدويل</p>
+<p>برادا لوم</p>
+<p>برادا لونا روسا كاربون</p>
+<p>بولغاري مان إن بلاك</p>
+<p>بولغاري أكوا</p>
+<p>تير دي هيرميس</p>
+<p>هيرميس H24</p>
+<p>غوتشي جيلتي</p>
+<p>غوتشي جيلتي بلاك</p>
+<p>جيفنشي جنتلمان</p>
+<p>جيفنشي بي</p>
+<p>باكو رابان إنفيكتوس</p>
+<p>باكو رابان فانتوم</p>
+<p>باكو رابان بيور إكس إس</p>
+<p>كينزو أوم</p>
+<p>إيسي مياكي لو ديسي</p>
+<p>ناوتيكا فوياج</p>
+<p>دافيدوف كول ووتر</p>
+<p>دنهل ديزاير ريد</p>
+<p>بربري هيرو</p>
+<p>بربري تاتش</p>
+<p>بربري لندن</p>
+<p>كارولينا هيريرا باد بوي</p>
+<p>كارولينا هيريرا 212 VIP بلاك</p>
+<p>رالف لورين بولو بلو</p>
+<p>رالف لورين بولو جرين</p>
+<p>لاكوست وايت</p>
+<p>لاكوست ريد</p>
+<p>زارا فيبرانت ليذر</p>
+<p>زارا سيول</p>
+<p>بنتلي فور مين</p>
+<p>بنتلي إنتنس فور مين</p>
+<p>مانسيرا سيدرات بوازيه</p>
+<p>مانسيرا ريد توباكو</p>
+<p>بارفيوم دي مارلي لايتون</p>
+<p>بارفيوم دي مارلي هيرود</p>
+<p>بارفيوم دي مارلي بيجاسوس</p>
+<p>نيشاني هاشيفات</p>
+<p>أمواج إنترلود مان</p>
+<p>أمواج ريفليكشن مان</p>
+<p>ميمو أيريش ليذر</p>
+<p>روجا دوف إيلسيوم</p>
+<p>مايسون فرانسيس كوركدجيان باكارا روج 540</p>
+<p>ميزون مارجيلا جاز كلوب</p>
+<p>كلينك هابي فور مين</p>
+<p>جاغوار كلاسيك بلاك</p>
+<p>أرماف كلوب دي نوي إنتنس مان</p>
+<p>لطافة خمره</p>
+<p>لطافة أسد</p>
+<p>أفنان 9PM</p>
+<p>أفنان سوبريماسي نوت أونلي إنتنس</p>
+<p>الرصاصي حواس</p>
+<p>الرصاصي داير</p>
+</div>
+</div>
+</div>
+
+<div class="card" id="women-section">
+<img src="https://images.unsplash.com/photo-1541643600914-78b084683601?q=80&w=1200&auto=format&fit=crop" alt="برفان حريمي">
+<div class="card-content">
+<h2>برفانات حريمي</h2>
+<div class="products" style="display:none;">
+<p>ديور سوفاج</p>
+<p>بلو دي شانيل</p>
+<p>كريد أفينتوس</p>
+<p>وان مليون</p>
+<p>أزارو موست وانتد</p>
+<p>جود جيرل</p>
+<p>شانيل نمبر 5</p>
+<p>لافي إي بيل</p>
+<p>عود ملكي</p>
+<p>عود كمبودي</p>
+<p>وأكثر من 1000 نوع متوفر</p>
+</div>
+<button class="btn" onclick="togglePrices('women')">Open</button>
+<div class="prices" id="women">
+<h3 style="color:gold;margin-bottom:15px;">الأنواع والأسعار</h3>
+<div class="products">
+<p>جود جيرل</p>
+<p>شانيل نمبر 5</p>
+<p>لافي إي بيل</p>
+<p>ميس ديور</p>
+<p>ديور جادور</p>
+<p>ديور بويزن</p>
+<p>ديور هيبنوتيك بويزن</p>
+<p>ديور بيور بويزن</p>
+<p>شانيل تشانس</p>
+<p>شانيل كوكو مادموازيل</p>
+<p>شانيل كوكو نوار</p>
+<p>شانيل غابرييل</p>
+<p>بلاك أوبيوم</p>
+<p>ليبر</p>
+<p>مون باريس</p>
+<p>باريسيان</p>
+<p>مون جيرلان</p>
+<p>شاليمار</p>
+<p>لا بيتيت روب نوار</p>
+<p>إيديل</p>
+<p>أنجل</p>
+<p>إلين</p>
+<p>أليان</p>
+<p>أنجل نوفا</p>
+<p>فيرساتشي برايت كريستال</p>
+<p>فيرساتشي كريستال نوار</p>
+<p>فيرساتشي ديلان بلو بور فام</p>
+<p>فيرساتشي يلو دايموند</p>
+<p>فيرساتشي بور فام</p>
+<p>برايدا بارادوكس</p>
+<p>برايدا كاندي</p>
+<p>برايدا لا فيم</p>
+<p>فالنتينو دونا</p>
+<p>فالنتينو بورن إن روما دونا</p>
+<p>أرماني ماي واي</p>
+<p>أرماني سي</p>
+<p>أرماني أكوا دي جويا</p>
+<p>أرماني إمبوريو شي</p>
+<p>دولتشي آند غابانا لايت بلو</p>
+<p>دولتشي آند غابانا ذا ون</p>
+<p>دولتشي جاردن</p>
+<p>دولتشي شاين</p>
+<p>لانكوم ترزور</p>
+<p>لانكوم إيدول</p>
+<p>لانكوم ميراكل</p>
+<p>لانكوم بويم</p>
+<p>جيمي شو</p>
+<p>جيمي شو فيفر</p>
+<p>جيمي شو بلوسوم</p>
+<p>كارولينا هيريرا جود جيرل سوبريم</p>
+<p>كارولينا هيريرا جود جيرل ليجير</p>
+<p>212 VIP روز</p>
+<p>212 VIP</p>
+<p>هيرميس تويلي</p>
+<p>هيرميس جاردان سور لو نيل</p>
+<p>مارك جاكوبس ديزي</p>
+<p>مارك جاكوبس ديزي لوف</p>
+<p>مارك جاكوبس بيرفكت</p>
+<p>كلوي سيجناتشر</p>
+<p>كلوي نوماد</p>
+<p>بوربري هير</p>
+<p>بوربري بريت</p>
+<p>بوربري بودي</p>
+<p>غوتشي بلوم</p>
+<p>غوتشي فلورا</p>
+<p>غوتشي جيلتي بور فام</p>
+<p>غوتشي جاردينيا</p>
+<p>بربري هير إيلكسير</p>
+<p>إلي صعب لو بارفيوم</p>
+<p>إلي صعب جيرل أوف ناو</p>
+<p>إيف سان لوران باريس</p>
+<p>إيف سان لوران سينما</p>
+<p>جيفنشي لانتردي</p>
+<p>جيفنشي إيريسيستبل</p>
+<p>باكو رابان أوليمبيا</p>
+<p>باكو رابان فيم</p>
+<p>باكو رابان فام فاتال</p>
+<p>مونت بلان سيجنتشر</p>
+<p>مونت بلان فيم إنديفيدويل</p>
+<p>إيسي مياكي لو ديسي بور فام</p>
+<p>كينزو فلاور</p>
+<p>كلينك هابي</p>
+<p>إسكادا تاج صن سيت</p>
+<p>إسكادا سوربيتو روسو</p>
+<p>زارا ريد فانيلا</p>
+<p>زارا جاردينيا</p>
+<p>زارا أبل جوس</p>
+<p>فيكتور آند رولف فلاوربومب</p>
+<p>فيكتور آند رولف بونبون</p>
+<p>مايسون فرانسيس كوركدجيان باكارا روج 540</p>
+<p>بارفيوم دي مارلي ديليينا</p>
+<p>بارفيوم دي مارلي كاسيلي</p>
+<p>مانسيرا روز فانيلا</p>
+<p>مانسيرا كوكو فانيلا</p>
+<p>مونتال إنتنس كافيه</p>
+<p>لطافة يارا</p>
+<p>لطافة يارا توس</p>
+<p>لطافة يارا موي</p>
+<p>أفنان فلورا بلوم</p>
+<p>أفنان رير تيا</p>
+<p>الرصاصي رويال</p>
+<p>نارسيسو رودريغيز فور هير</p>
+<p>نارسيسو بودريه</p>
+<p>نارسيسو أمبري</p>
+<p>إيفوريا</p>
+<p>سي كاشمير</p>
+<p>لوفيردوز</p>
+</div>
+</div>
+</div>
+
+<div class="card" id="oud-section">
+<img src="https://images.unsplash.com/photo-1523293182086-7651a899d37f?q=80&w=1200&auto=format&fit=crop" alt="عود">
+<div class="card-content">
+<h2>عود فاخر</h2>
+<div class="products" style="display:none;">
+<p>ديور سوفاج</p>
+<p>بلو دي شانيل</p>
+<p>كريد أفينتوس</p>
+<p>وان مليون</p>
+<p>أزارو موست وانتد</p>
+<p>جود جيرل</p>
+<p>شانيل نمبر 5</p>
+<p>لافي إي بيل</p>
+<p>عود ملكي</p>
+<p>عود كمبودي</p>
+<p>وأكثر من 1000 نوع متوفر</p>
+</div>
+<button class="btn" onclick="togglePrices('oud')">Open</button>
+<div class="prices" id="oud">
+<h3 style="color:gold;margin-bottom:15px;">الأنواع والأسعار</h3>
+<div class="products">
+<p>عود ملكي</p>
+<p>عود كمبودي</p>
+<p>عود هندي</p>
+<p>عود ماليزي</p>
+<p>عود لاوسي</p>
+<p>عود تايلندي</p>
+<p>عود فيتنامي</p>
+<p>عود بورمي</p>
+<p>عود مروكي</p>
+<p>عود سيلاني</p>
+<p>دهن عود</p>
+<p>دهن عود معتق</p>
+<p>دهن عود سوبر</p>
+<p>دهن عود فاخر</p>
+<p>دهن عود ملكي</p>
+<p>دهن عود كمبودي</p>
+<p>دهن عود هندي</p>
+<p>دهن عود لاوسي</p>
+<p>عود أبيض</p>
+<p>عود أسود</p>
+<p>عود عنبر</p>
+<p>عود زعفران</p>
+<p>عود ورد</p>
+<p>عود مسك</p>
+<p>عود فانيليا</p>
+<p>عود بخور</p>
+<p>عود شرقي</p>
+<p>عود عربي</p>
+<p>عود إماراتي</p>
+<p>عود خليجي</p>
+<p>توم فورد عود وود</p>
+<p>توم فورد عود مينيرال</p>
+<p>ديور عود إسبهان</p>
+<p>لويس فويتون أومبر نوماد</p>
+<p>كريد رويال عود</p>
+<p>أمواج أوبوس 7</p>
+<p>أمواج إبيك مان</p>
+<p>أمواج إبيك وومان</p>
+<p>مونتال بلاك عود</p>
+<p>مونتال عود دريم</p>
+<p>مونتال هوني عود</p>
+<p>مونتال وايت عود</p>
+<p>مونتال عودمazing</p>
+<p>مانسيرا عود إكسكلوسيف</p>
+<p>مانسيرا عود فانيلا</p>
+<p>مانسيرا بلاك جولد</p>
+<p>مانسيرا جولد عود</p>
+<p>مانسيرا وايلد عود</p>
+<p>فرانك أوليفييه عود تاتش</p>
+<p>أكوا دي بارما عود</p>
+<p>غيرلان عود إسينشيل</p>
+<p>أتكينسونز عود سيف</p>
+<p>أطلس عود</p>
+<p>عود أفغاني</p>
+<p>عود سموكي</p>
+<p>عود ملكة</p>
+<p>عود برنس</p>
+<p>عود السلطان</p>
+<p>عود الليل</p>
+<p>عود الذهب</p>
+<p>عود الفضة</p>
+<p>عود الملوك</p>
+<p>عود الأمراء</p>
+<p>عود النخبة</p>
+<p>عود الصفوة</p>
+<p>عود الفخامة</p>
+<p>عود التميز</p>
+<p>عود الأصالة</p>
+<p>عود العراقة</p>
+<p>عود الشرق</p>
+<p>عود الصحراء</p>
+<p>عود القصر</p>
+<p>عود الكنز</p>
+<p>عود الزمرد</p>
+<p>عود الياقوت</p>
+<p>عود الألماس</p>
+<p>عود الكهرمان</p>
+<p>عود الرويال</p>
+<p>عود بريميوم</p>
+<p>عود سيجنتشر</p>
+<p>عود إنتنس</p>
+<p>عود كلاسيك</p>
+<p>عود إليكسير</p>
+<p>عود ريزيرف</p>
+<p>عود سوبريم</p>
+<p>عود جولد</p>
+<p>عود بلاك</p>
+<p>عود وايت</p>
+<p>عود روز</p>
+<p>عود ليذر</p>
+<p>عود سبايسي</p>
+<p>عود عنبري</p>
+<p>عود مسكي</p>
+<p>عود فاكهي</p>
+<p>عود زهري</p>
+<p>عود خشبي</p>
+<p>عود فاخر جداً</p>
+</div>
+</div>
+</div>
+
+</section>
+
+<section class="order-form fade">
+<h2>اطلب أوردر الآن</h2>
+<input type="tel" placeholder="اكتب رقم الهاتف">
+<textarea rows="5" placeholder="اكتب طلبك هنا"></textarea>
+<a class="btn" href="https://wa.me/201017740207" target="_blank">إرسال الطلب على واتساب</a>
+
+<div class="stars">
+★★★★★
+<p style="font-size:18px;color:white;margin-top:10px;">تقييم العملاء ممتاز</p>
+</div>
+</section>
+
+<section class="contact fade" id="contact">
+<h3>التوصيل والتواصل</h3>
+<p>يوجد دليفري داخل القلوبيه</p>
+<p>رقم التواصل: 01017740207</p>
+<a class="btn" href="tel:01017740207">اتصل الآن</a>
+<a class="btn" href="https://wa.me/201017740207" target="_blank">واتساب مباشر</a>
+</section>
+
+<script>
+function searchPerfumes(){
+let input=document.getElementById('searchInput').value.toLowerCase();
+let cards=document.querySelectorAll('.card');
+
+cards.forEach(card=>{
+if(card.innerText.toLowerCase().includes(input)){
+card.style.display='block';
+}else{
+card.style.display='none';
+}
+})
+}
+
+function togglePrices(id){
+const box=document.getElementById(id);
+if(box.style.display==='block'){
+box.style.display='none';
+}else{
+box.style.display='block';
+}
+}
+</script>
+
+</body>
+</html>
+
+</body>
+</html>
